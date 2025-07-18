@@ -1,6 +1,6 @@
 ## Configuring `nvim-cmp`
 
-Of course, you can configure `nvim-cmp` according to your preferences. This is the reason for having configuration options and `nvim-cmp` has a lot of them. This freedom has a cost: the configuration isn't simple. Below is an example of complete configuration of `nvim-cmp` + `cmp-r`. If you already have `nvim-cmp` configured, the tips in the `cmp-r` README probably will be enough for you and you don't need this example. However, if you have not configured your `nvim-cmp` yet, you can use the code below as a first draft or copy the relevant parts to another first draft that you have found somewhere else. In the example, `cmp.lua` is in a `plugins` directory sourced by `lazy.nvim`:
+Of course, you can configure `nvim-cmp` according to your preferences. This is the reason for having configuration options, and `nvim-cmp` has a lot of them. This freedom has a cost: the configuration isn't simple. Below is an example of a complete configuration of `nvim-cmp` + `cmp-r`. If you already have `nvim-cmp` configured, the tips in the `cmp-r` README should be sufficient for you, and you won't need this example. However, if you have not configured your `nvim-cmp` yet, you can use the code below as a first draft or copy the relevant parts to another first draft that you have found somewhere else. In the example, `cmp.lua` is in a `plugins` directory sourced by `lazy.nvim`:
 
 `cmp.lua`:
 
@@ -41,7 +41,7 @@ return {
     },
 
     -----------------------------------------------------------------------------
-    -- Completion plugin for neovim written in Lua
+    -- Completion plugin for Neovim written in Lua
     {
         'hrsh7th/nvim-cmp',
         version = false, -- last release is way too old
@@ -57,7 +57,7 @@ return {
             -- Luasnip completion source for nvim-cmp
             'saadparwaiz1/cmp_luasnip',
             -- Completion using R.nvim as backend
-            "R.nvim/cmp-r",
+            "R-nvim/cmp-r",
         },
         opts = function()
             local cmp = require('cmp')
@@ -105,7 +105,7 @@ return {
                 -- sorting = defaults.sorting,
                 sorting = {
                     comparators = {
-                        -- this function seems to work well
+                        -- This function seems to work well
                         cmp.config.compare.order,
                     },
                 },
@@ -148,7 +148,7 @@ return {
                 },
 
                 mapping = cmp.mapping.preset.insert({
-                    -- <CR> accepts currently selected item.
+                    -- <CR> accepts the currently selected item.
                     -- Set `select` to `false` to only confirm explicitly selected items.
                     ['<CR>'] = cmp.mapping.confirm({ select = false }),
                     ['<S-CR>'] = cmp.mapping.confirm({
